@@ -1,0 +1,8 @@
+# Exclude original uncompressed photos (keep only optimized .jpg ones)
+photos/*.jpeg
+photos/*.png
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

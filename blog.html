@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes — GreedMitya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">&lt;GreedMitya /&gt;</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#story">Story</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#life">Life</a></li>
+        <li><a href="blog.html">Notes</a></li>
+        <li><a href="index.html#contact">Say hi</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="blog-hero">
+    <div class="container">
+      <a href="index.html" class="blog-back">← back to greedmitya.com</a>
+      <div class="section-label">// notes</div>
+      <h1 class="section-title">Thinking out loud</h1>
+      <p style="color:var(--text-muted);max-width:520px">No schedule. No algorithm. Just writing when something is worth writing — from the engine room, the desk, and everywhere between.</p>
+    </div>
+  </div>
+  <div class="blog-list">
+    <div class="container">
+      <div class="blog-list-grid" id="blogGrid">
+        <div class="notes-empty">
+          <span class="notes-empty-icon">📝</span>
+          <p>Nothing here yet.</p>
+          <p class="text-muted">First note coming from the next voyage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="nav-logo">&lt;GreedMitya /&gt;</span>
+      <p class="footer-copy">© 2026 Dmitry</p>
+      <div class="footer-links"><a href="index.html">Home</a><a href="https://github.com/GreedMitya" target="_blank">GitHub</a></div>
+    </div>
+  </footer>
+  <script>
+    async function loadBlog() {
+      const grid = document.getElementById('blogGrid');
+      try {
+        const r = await fetch('posts/posts.json');
+        if (!r.ok) return;
+        const posts = await r.json();
+        if (!posts.length) return;
+        grid.innerHTML = '';
+        posts.forEach(post => {
+          const card = document.createElement('a');
+          card.href = 'post.html?slug=' + post.slug;
+          card.className = 'note-card';
+          card.innerHTML = `
+            <div class="note-date">${post.date}</div>
+            <div class="note-title">${post.title}</div>
+            <div class="note-excerpt">${post.excerpt}</div>
+            <div class="note-tags">${(post.tags||[]).map(t=>'<span class="note-tag">#'+t+'</span>').join('')}</div>
+          `;
+          grid.appendChild(card);
+        });
+      } catch(e) {}
+    }
+    loadBlog();
+  </script>
+</body>
+</html>

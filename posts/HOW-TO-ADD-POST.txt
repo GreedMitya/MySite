@@ -1,0 +1,78 @@
+════════════════════════════════════════
+  HOW TO ADD A POST FROM ANYWHERE
+  (including from a ship)
+════════════════════════════════════════
+
+SETUP (one time):
+  1. Push the portfolio-site folder to a GitHub repo
+  2. In Netlify → connect that GitHub repo
+  3. From now on: every git push → Netlify rebuilds → site is live
+
+────────────────────────────────────────
+  OPTION A — GitHub web interface
+  (write from any browser, no software needed)
+────────────────────────────────────────
+  1. Open github.com → your repo
+  2. Click "Add file" → "Create new file"
+  3. Name it: posts/my-post-title.md
+  4. Write your post in Markdown:
+
+     # My Post Title
+
+     Some text here. **Bold.** *Italic.*
+
+     ![photo description](../photos/IMG_XXXX.jpg)
+
+     ## Section heading
+
+     More text.
+
+  5. Open posts/posts.json → click the pencil icon to edit
+  6. Add one entry:
+
+     [
+       {
+         "title": "My Post Title",
+         "date": "2026-08-15",
+         "slug": "my-post-title",
+         "excerpt": "One line description for the card.",
+         "tags": ["thoughts", "sea"]
+       }
+     ]
+
+  7. Click "Commit changes"
+  8. Netlify auto-deploys in ~30 seconds. Done.
+
+────────────────────────────────────────
+  OPTION B — GitHub mobile app
+  (write from your phone while at sea)
+────────────────────────────────────────
+  Same as Option A — the GitHub app lets you
+  create and edit files on your phone.
+  Available for iOS and Android.
+
+────────────────────────────────────────
+  MARKDOWN CHEAT SHEET
+────────────────────────────────────────
+  # Big heading
+  ## Medium heading
+  ### Small heading
+
+  Normal paragraph text.
+
+  **Bold text**
+  *Italic text*
+  `code snippet`
+
+  ![image description](../photos/IMG_XXXX.jpg)
+
+  > A quote or highlight
+
+  - List item one
+  - List item two
+
+  [Link text](https://example.com)
+
+════════════════════════════════════════
+  Post URL: greedmitya.com/post.html?slug=my-post-title
+════════════════════════════════════════

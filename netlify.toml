@@ -1,0 +1,16 @@
+# Netlify configuration
+# Connected to GitHub → auto-deploys on every push
+
+[build]
+  publish = "."   # deploy the root folder as-is (no build step)
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+
+[[redirects]]
+  from = "/post"
+  to = "/post.html"
+  status = 200

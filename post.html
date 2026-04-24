@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Note — GreedMitya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .post-wrap { max-width: 700px; margin: 0 auto; padding: 7rem 1.5rem 5rem; }
+    .post-back { font-family:'JetBrains Mono',monospace; font-size:.8rem; color:var(--green); margin-bottom:2rem; display:inline-block; opacity:.8; transition:opacity .2s; }
+    .post-back:hover { opacity:1; }
+    .post-meta { font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--green); opacity:.65; margin-bottom:1.5rem; }
+    .post-title-el { font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:2.5rem; line-height:1.2; }
+    .post-tags { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+    .post-body { font-size:1.02rem; line-height:1.85; }
+    .post-body p   { color:var(--text-muted); margin-bottom:1.3rem; }
+    .post-body h2  { font-size:1.4rem; margin:2.5rem 0 1rem; color:var(--text); }
+    .post-body h3  { font-size:1.15rem; margin:2rem 0 .75rem; color:var(--text); }
+    .post-body strong { color:var(--green); font-weight:600; }
+    .post-body em  { color:var(--text); font-style:italic; }
+    .post-body a   { color:var(--green); text-decoration:underline; text-underline-offset:3px; }
+    .post-body img { border-radius:var(--radius); border:1px solid var(--border); margin:1.75rem 0; width:100%; }
+    .post-body blockquote { border-left:3px solid var(--green); padding-left:1.25rem; margin:1.5rem 0; color:var(--text-muted); font-style:italic; }
+    .post-body code { font-family:'JetBrains Mono',monospace; font-size:.85em; background:var(--green-dark); color:var(--green); padding:.15em .4em; border-radius:4px; }
+    .post-body pre  { background:var(--green-dark); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem; margin:1.5rem 0; overflow-x:auto; }
+    .post-body pre code { background:none; padding:0; }
+    .post-body ul, .post-body ol { color:var(--text-muted); padding-left:1.5rem; margin-bottom:1.3rem; }
+    .post-body li  { margin-bottom:.4rem; }
+    .post-loading  { color:var(--text-muted); font-family:'JetBrains Mono',monospace; font-size:.85rem; padding:3rem 0; }
+    .post-error    { color:#ff6b6b; padding:3rem 0; }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">&lt;GreedMitya /&gt;</a>
+      <ul class="nav-links">
+        <li><a href="index.html#story">Story</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="blog.html">Notes</a></li>
+        <li><a href="index.html#contact">Say hi</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="post-wrap">
+    <a href="blog.html" class="post-back">← all notes</a>
+    <div id="postContainer"><p class="post-loading">Loading...</p></div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="nav-logo">&lt;GreedMitya /&gt;</span>
+      <div class="footer-links"><a href="index.html">Home</a><a href="blog.html">Notes</a></div>
+    </div>
+  </footer>
+
+  <!-- marked.js for Markdown rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const slug   = params.get('slug');
+    const container = document.getElementById('postContainer');
+
+    if (!slug) {
+      container.innerHTML = '<p class="post-error">No post specified.</p>';
+    } else {
+      // Load metadata from posts.json then load the markdown file
+      Promise.all([
+        fetch('posts/posts.json').then(r => r.json()).catch(() => []),
+        fetch('posts/' + slug + '.md').then(r => {
+          if (!r.ok) throw new Error('Not found');
+          return r.text();
+        })
+      ]).then(([posts, md]) => {
+        const meta = posts.find(p => p.slug === slug) || {};
+        document.title = (meta.title || slug) + ' — GreedMitya';
+        const tagsHtml = (meta.tags||[]).map(t => `<span class="note-tag">#${t}</span>`).join('');
+        container.innerHTML = `
+          <div class="post-meta">${meta.date || ''}</div>
+          <h1 class="post-title-el">${meta.title || slug}</h1>
+          ${tagsHtml ? `<div class="post-tags">${tagsHtml}</div>` : ''}
+          <div class="post-body">${marked.parse(md)}</div>`;
+      }).catch(err => {
+        container.innerHTML = `<p class="post-error">Could not load post: ${err.message}</p>`;
+      });
+    }
+  </script>
+</body>
+</html>
