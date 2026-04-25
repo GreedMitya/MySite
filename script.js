@@ -52,6 +52,12 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 // Edit the cat values below to reclassify photos
 const allPhotos = [
   // ── At Sea / Work ─────────────────────────────
+  { file: 'DSC00086.JPG',   cat: 'sea'    }, // inside tank, 2015, early motorman
+  { file: '135.JPG',        cat: 'sea'    }, // engine room with chains, 2016
+  { file: 'DSC00418.JPG',   cat: 'sea'    }, // covered in grease, smiling, 2016
+  { file: '208-500.jpg',    cat: 'sea'    }, // under machinery in engine room, 2016
+  { file: 'photo_2021-06-17_17-26-31.jpg', cat: 'sea' }, // electrical room, coveralls
+  { file: 'photo_2021-06-17_17-29-34.jpg', cat: 'sea' }, // tanker deck from bridge
   { file: 'IMG_3459.jpg',   cat: 'sea'    }, // bridge, yellow coveralls
   { file: 'IMG_7980.jpg',   cat: 'sea'    }, // Stolt crew on deck waving
   { file: 'IMG_1484.jpg',   cat: 'sea'    }, // tanker bow from above
@@ -87,6 +93,9 @@ const allPhotos = [
   { file: 'IMG_6971.jpg',   cat: 'travel' }, // travel
   { file: 'IMG_7367.jpg',   cat: 'travel' }, // travel
   { file: 'IMG_7988.jpg',   cat: 'travel' }, // travel
+  { file: 'photo_2018-09-14_14-53-32.jpg', cat: 'travel' }, // Turkey, colorful umbrellas
+  { file: 'photo_2018-09-14_14-53-43.jpg', cat: 'travel' }, // Turkey, harbor
+  { file: 'photo_2018-09-14_14-54-19.jpg', cat: 'travel' }, // Turkey, octopus sculpture at marina
 
   // ── Moto ──────────────────────────────────────
   { file: 'IMG_3447.jpg',   cat: 'life'   }, // motorcycle garage
@@ -201,13 +210,14 @@ async function loadNotesPreviews() {
     grid.innerHTML = '';
     posts.slice(0, 3).forEach(post => {
       const card = document.createElement('a');
-      card.href = 'post.html?slug=' + post.slug;
+      card.href = 'post.html?slug=' + encodeURIComponent(post.slug);
       card.className = 'note-card';
-      card.innerHTML = `
-        <div class="note-date">${post.date}</div>
-        <div class="note-title">${post.title}</div>
-        <div class="note-excerpt">${post.excerpt}</div>
-        <div class="note-tags">${(post.tags||[]).map(t=>`<span class="note-tag">#${t}</span>`).join('')}</div>`;
+      const dateEl = document.createElement('div'); dateEl.className = 'note-date'; dateEl.textContent = post.date || '';
+      const titleEl = document.createElement('div'); titleEl.className = 'note-title'; titleEl.textContent = post.title || '';
+      const excerptEl = document.createElement('div'); excerptEl.className = 'note-excerpt'; excerptEl.textContent = post.excerpt || '';
+      const tagsEl = document.createElement('div'); tagsEl.className = 'note-tags';
+      (post.tags || []).forEach(t => { const s = document.createElement('span'); s.className = 'note-tag'; s.textContent = '#' + t; tagsEl.appendChild(s); });
+      card.append(dateEl, titleEl, excerptEl, tagsEl);
       grid.appendChild(card);
     });
   } catch(e) { /* no posts yet */ }

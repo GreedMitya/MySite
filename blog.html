@@ -57,14 +57,14 @@
         grid.innerHTML = '';
         posts.forEach(post => {
           const card = document.createElement('a');
-          card.href = 'post.html?slug=' + post.slug;
+          card.href = 'post.html?slug=' + encodeURIComponent(post.slug);
           card.className = 'note-card';
-          card.innerHTML = `
-            <div class="note-date">${post.date}</div>
-            <div class="note-title">${post.title}</div>
-            <div class="note-excerpt">${post.excerpt}</div>
-            <div class="note-tags">${(post.tags||[]).map(t=>'<span class="note-tag">#'+t+'</span>').join('')}</div>
-          `;
+          const dateEl = document.createElement('div'); dateEl.className = 'note-date'; dateEl.textContent = post.date || '';
+          const titleEl = document.createElement('div'); titleEl.className = 'note-title'; titleEl.textContent = post.title || '';
+          const excerptEl = document.createElement('div'); excerptEl.className = 'note-excerpt'; excerptEl.textContent = post.excerpt || '';
+          const tagsEl = document.createElement('div'); tagsEl.className = 'note-tags';
+          (post.tags || []).forEach(t => { const s = document.createElement('span'); s.className = 'note-tag'; s.textContent = '#' + t; tagsEl.appendChild(s); });
+          card.append(dateEl, titleEl, excerptEl, tagsEl);
           grid.appendChild(card);
         });
       } catch(e) {}
